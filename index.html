@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Prof. Dr. Fikret Er – Kardiologe & Internist | Zweitmeinung</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #d9dee5;
+      --accent: #b91c1c;
+      --accent-dark: #991b1b;
+      --soft: #fef2f2;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .lang-switch { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lang-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 42px 22px 26px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .hero-card, .hero-image {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 42px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e9edf3;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      margin: 0 0 24px;
+      max-width: 680px;
+    }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: all .2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--line); }
+    .btn-secondary:hover { background: #f9fafb; }
+    .hero-image {
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #fff5f5 100%);
+    }
+    .hero-image img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 20px;
+    }
+    .profile-caption { margin-top: 14px; color: var(--muted); font-size: 14px; }
+    .content { max-width: var(--max); margin: 0 auto; padding: 12px 22px 60px; }
+    .section-intro {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e9edf3;
+      margin-bottom: 22px;
+    }
+    .section-intro h2 { margin: 0 0 10px; font-size: 28px; letter-spacing: -0.02em; }
+    .section-intro p { margin: 0; color: var(--muted); font-size: 17px; }
+    .accordion {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e9edf3;
+      overflow: hidden;
+    }
+    .accordion-item + .accordion-item { border-top: 1px solid var(--line); }
+    .accordion-header {
+      width: 100%;
+      background: #fff;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      padding: 24px 26px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .accordion-header:hover { background: #fff8f8; }
+    .accordion-icon { color: var(--accent); font-size: 30px; line-height: 1; transition: transform .2s ease; }
+    .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+    .accordion-content {
+      display: none;
+      padding: 0 26px 24px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .accordion-item.open .accordion-content { display: block; }
+    .accordion-content p { margin: 0 0 14px; }
+    .accordion-content ul { margin: 0; padding-left: 22px; }
+    .accordion-content li { margin-bottom: 8px; }
+    .footer-note {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #5b4a12;
+      font-size: 15px;
+    }
+    .footer { max-width: var(--max); margin: 0 auto; padding: 18px 22px 40px; color: var(--muted); font-size: 14px; }
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background: #25D366;
+      color: #fff;
+      border-radius: 999px;
+      padding: 14px 18px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.16);
+    }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-card, .hero-image { padding: 28px; }
+    }
+    @media (max-width: 560px) {
+      .topbar-inner { align-items: flex-start; flex-direction: column; }
+      .hero { padding-top: 26px; }
+      .accordion-header { padding: 20px; font-size: 17px; }
+      .accordion-content { padding: 0 20px 22px; font-size: 16px; }
+      .section-intro { padding: 22px 20px; }
+      .hero-card { padding: 24px; }
+      .lead { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Prof. Dr. <span>Fikret Er</span></div>
+      <div class="lang-switch" aria-label="Sprachauswahl">
+        <button class="lang-btn active" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="ar">AR</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="heroTitle"></h1>
+      <p class="lead" id="heroLead"></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="whatsBtn" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <a class="btn btn-secondary" href="#content" id="learnMoreBtn"></a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="data:image/jpeg;base64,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" alt="Prof. Dr. Fikret Er" style="width:100%;max-width:420px;height:auto;object-fit:contain;border-radius:20px;" />
+      <div class="profile-caption" id="profileCaption"></div>
+    </div>
+  </section>
+
+  <main class="content" id="content">
+    <section class="section-intro">
+      <h2 id="introTitle"></h2>
+      <p id="introText"></p>
+    </section>
+    <section class="accordion" id="accordion"></section>
+    <div class="footer-note" id="notice"></div>
+  </main>
+
+  <div class="footer">© <span id="footerText"></span></div>
+  <a class="wa-float" href="#" target="_blank" rel="noopener noreferrer" id="waFloat"></a>
+
+  <script>
+    const content = {
+      "de": {
+        "dir": "ltr",
+        "eyebrow": "Kardiologie · Internistische Intensivmedizin · Rhythmologie",
+        "heroTitle": "Unabhängige kardiologische Zweitmeinung",
+        "heroLead": "Fundierte, strukturierte und diskrete Beurteilung komplexer kardiologischer und internistischer Fragestellungen durch einen erfahrenen Chefarzt und Hochschullehrer.",
+        "profileCaption": "Prof. Dr. med. Fikret Er – Chefarzt Klinik für Innere Medizin I, Klinikum Gütersloh · Facharzt für Innere Medizin, Kardiologie, Intensivmedizin, Notfallmedizin & Spezielle Rhythmologie · Außerplanmäßiger Professor (Universität Münster)",
+        "learnMore": "Mehr erfahren",
+        "whats": "Erstanfrage via WhatsApp",
+        "introTitle": "Kardiologische Zweitmeinung auf universitärem Niveau",
+        "introText": "Sie erhalten eine strukturierte, unabhängige kardiologische oder internistische Zweitmeinung auf höchstem fachlichen Niveau – diskret, persönlich und verständlich.",
+        "notice": "<strong>Wichtiger Hinweis:</strong> Diese Seite bietet ausschließlich medizinische Beratung und Zweitmeinungen an. Sie ersetzt weder eine Notfallversorgung noch eine direkte ärztliche Untersuchung oder Behandlung vor Ort. Bei akuten Beschwerden wenden Sie sich bitte sofort an den Notruf (112).",
+        "footer": "Prof. Dr. Fikret Er – Kardiologische Zweitmeinung",
+        "waFloat": "WhatsApp",
+        "wa_diag": "Guten Tag, ich hätte gerne eine kardiologische / internistische Zweitmeinung zu einer bereits gestellten Diagnose. Ich kann Ihnen meine Unterlagen kurz zusenden.",
+        "sections": [
+          {
+            "title": "Wann ist eine kardiologische Zweitmeinung sinnvoll?",
+            "body": "<p>Eine Zweitmeinung kann insbesondere sinnvoll sein:</p><ul><li>bei unklarer Herzdiagnose oder widersprüchlichen Befunden</li><li>vor einer geplanten Herzoperation oder Katheterintervention</li><li>bei Herzrhythmusstörungen und der Frage nach einer Ablation oder einem Schrittmacher/Defibrillator</li><li>bei Herzinsuffizienz und Unsicherheit bezüglich der optimalen Therapie</li><li>bei seltenen oder komplexen Herzerkrankungen</li><li>wenn verschiedene Ärzte unterschiedliche Empfehlungen gegeben haben</li></ul>"
+          },
+          {
+            "title": "Vorteile",
+            "body": "<ul><li>Unabhängige fachärztliche Bewertung durch einen erfahrenen Chefarzt und Hochschullehrer</li><li>Strukturierte Analyse Ihrer Befunde und Vorbefunde</li><li>Verständliche Erklärung komplexer kardiologischer Befundlagen</li><li>Einordnung von Therapieoptionen und Alternativen</li><li>Persönliche Rückmeldung – diskret und zügig</li></ul>"
+          },
+          {
+            "title": "Inhalt der Zweitmeinung",
+            "body": "<p>Je nach Fragestellung umfasst die Zweitmeinung typischerweise:</p><ul><li>Durchsicht und Bewertung Ihrer medizinischen Unterlagen (Befunde, EKG, Bildgebung, Laborbefunde)</li><li>Einordnung der bisherigen Diagnose aus kardiologischer Sicht</li><li>Bewertung empfohlener Behandlungen oder Eingriffe</li><li>Hinweise zu Alternativen oder weiterführender Diagnostik</li><li>Klare Empfehlung zum weiteren Vorgehen</li></ul>"
+          },
+          {
+            "title": "Ablauf",
+            "body": "<ul><li>1. Erstanfrage per WhatsApp oder E-Mail</li><li>2. Übermittlung Ihrer relevanten Unterlagen (digital)</li><li>3. Sorgfältige fachärztliche Analyse durch Prof. Dr. Er</li><li>4. Persönliche Rückmeldung mit strukturierter Empfehlung (schriftlich und/oder telefonisch)</li></ul>"
+          },
+          {
+            "title": "Fachgebiete / Expertise",
+            "body": "<ul><li>Kardiologie (gesamtes Spektrum)</li><li>Spezielle Rhythmologie &amp; Elektrophysiologie</li><li>Herzinsuffizienz (HFU-zertifizierte Klinik)</li><li>Interventionelle Kardiologie</li><li>Internistische Intensivmedizin</li><li>Innere Medizin</li><li>Notfallmedizin</li></ul>"
+          },
+          {
+            "title": "Über mich",
+            "body": "<p>Prof. Dr. med. Fikret Er ist Chefarzt der Klinik für Innere Medizin I (Kardiologie, Rhythmologie und Intensivmedizin) am Klinikum Gütersloh und außerplanmäßiger Professor der Westfälischen Wilhelms-Universität Münster. Er studierte Medizin in Mainz, Zürich und Galway und erlangte seine Facharztqualifikationen an der Universitätsklinik Köln, wo er auch als Leiter der Rhythmologie tätig war.</p><p>Sein besonderer Schwerpunkt liegt in der Herzrhythmustherapie und Elektrophysiologie. Seit 2013 baut er die Kardiologie am Klinikum Gütersloh zu einer der führenden Einrichtungen in NRW aus – vergleichbar mit universitären Herzzentren. Die Klinik ist durch die Deutsche Gesellschaft für Kardiologie (DGK) als Ausbildungsstätte zertifiziert und trägt das HFU-Siegel für Herzinsuffizienz-Behandlung. Neben seiner klinischen Tätigkeit lehrt und forscht Prof. Dr. Er an den Universitäten Münster und Köln.</p>"
+          },
+          {
+            "title": "Datenschutz",
+            "body": "<p>Bei einer Kontaktaufnahme – insbesondere via WhatsApp – können Ihr Name, Ihre Kontaktdaten, Ihre Nachricht und übermittelte medizinische Unterlagen verarbeitet werden, soweit dies zur Bearbeitung Ihrer Anfrage erforderlich ist.</p><p>Ihre Daten werden vertraulich behandelt und nicht ohne Ihre ausdrückliche Einwilligung an unbeteiligte Dritte weitergegeben, soweit keine gesetzliche Pflicht zur Weitergabe besteht.</p>"
+          },
+          {
+            "title": "Impressum & Kontakt",
+            "body": "<p><strong>Verantwortlich für den Inhalt:</strong></p><p>Prof. Dr. med. Fikret Er<br>Klinikum Gütersloh gGmbH<br>Reckenberger Straße 19<br>33332 Gütersloh<br>WhatsApp: +49 176 70012226</p><p>Berufsbezeichnung: Chefarzt, Facharzt für Innere Medizin und Kardiologie<br>Zusatzqualifikationen: Intensivmedizin, Notfallmedizin, Spezielle Rhythmologie<br>Außerplanmäßiger Professor, Westfälische Wilhelms-Universität Münster</p>"
+          },
+          {
+            "title": "Rechtlicher Hinweis",
+            "body": "<p>Diese Seite bietet ausschließlich medizinische Beratung und Zweitmeinungen an. Sie ersetzt weder eine Notfallversorgung noch eine direkte ärztliche Untersuchung oder Behandlung vor Ort.</p><p>Ein Behandlungs- oder Beratungsverhältnis kommt erst nach individueller Prüfung, ausdrücklicher Bestätigung und im jeweils vereinbarten Rahmen zustande.</p>"
+          }
+        ]
+      },
+      "en": {
+        "dir": "ltr",
+        "eyebrow": "Cardiology · Internal Medicine · Cardiac Electrophysiology",
+        "heroTitle": "Independent cardiology second opinion",
+        "heroLead": "Expert, structured and discreet assessment of complex cardiology and internal medicine questions by an experienced Chief Physician and university professor.",
+        "profileCaption": "Prof. Dr. med. Fikret Er – Chief of Cardiology, Klinikum Gütersloh · Specialist in Internal Medicine, Cardiology, Intensive Care, Emergency Medicine & Cardiac Electrophysiology · Honorary Professor (University of Münster)",
+        "learnMore": "Learn more",
+        "whats": "Initial request via WhatsApp",
+        "introTitle": "Cardiology second opinion at university level",
+        "introText": "You receive a structured, independent cardiology or internal medicine second opinion at the highest professional level – discreet, personal and easy to understand.",
+        "notice": "<strong>Important notice:</strong> This page offers medical advice and second opinions only. It does not replace emergency care, nor an in-person medical examination or treatment. In case of acute symptoms, please call emergency services (112) immediately.",
+        "footer": "Prof. Dr. Fikret Er – Cardiology Second Opinion",
+        "waFloat": "WhatsApp",
+        "wa_diag": "Hello, I would like a cardiology / internal medicine second opinion regarding an existing diagnosis. I can send you my medical documents.",
+        "sections": [
+          {
+            "title": "When is a cardiology second opinion useful?",
+            "body": "<p>A second opinion may be particularly useful:</p><ul><li>with an unclear heart diagnosis or contradictory findings</li><li>before a planned cardiac surgery or catheter intervention</li><li>with cardiac arrhythmias and questions about ablation, pacemaker, or defibrillator</li><li>with heart failure and uncertainty about the optimal treatment</li><li>with rare or complex heart conditions</li><li>when different doctors have given different recommendations</li></ul>"
+          },
+          {
+            "title": "Benefits",
+            "body": "<ul><li>Independent specialist review by an experienced Chief Physician and university professor</li><li>Structured analysis of your medical records and findings</li><li>Clear explanation of complex cardiological findings</li><li>Assessment of treatment options and alternatives</li><li>Personal feedback – discreet and prompt</li></ul>"
+          },
+          {
+            "title": "What the second opinion includes",
+            "body": "<p>Depending on your question, the second opinion typically includes:</p><ul><li>Review and assessment of your medical documents (reports, ECG, imaging, lab results)</li><li>Cardiological classification of the existing diagnosis</li><li>Evaluation of recommended treatments or procedures</li><li>Comments on alternatives or further diagnostics</li><li>Clear recommendation for next steps</li></ul>"
+          },
+          {
+            "title": "Process",
+            "body": "<ul><li>1. Initial contact via WhatsApp or email</li><li>2. Submission of your relevant documents (digitally)</li><li>3. Careful specialist analysis by Prof. Dr. Er</li><li>4. Personal feedback with a structured recommendation (written and/or by phone)</li></ul>"
+          },
+          {
+            "title": "Fields / expertise",
+            "body": "<ul><li>Cardiology (full spectrum)</li><li>Cardiac Electrophysiology &amp; Special Rhythmology</li><li>Heart failure (HFU-certified department)</li><li>Interventional cardiology</li><li>Internal intensive care medicine</li><li>Internal medicine</li><li>Emergency medicine</li></ul>"
+          },
+          {
+            "title": "About me",
+            "body": "<p>Prof. Dr. med. Fikret Er is Chief of the Department of Internal Medicine I (Cardiology, Rhythmology and Intensive Care) at Klinikum Gütersloh and Honorary Professor at the University of Münster. He studied medicine in Mainz, Zurich and Galway, and completed his specialist training at Cologne University Hospital, where he also served as Head of Electrophysiology.</p><p>His special focus is cardiac arrhythmia therapy and electrophysiology. Since 2013, he has developed the cardiology department at Klinikum Gütersloh into one of the leading facilities in North Rhine-Westphalia – comparable to university heart centres. The department is certified by the German Cardiac Society (DGK) as a training centre and holds HFU certification for heart failure care. In addition to his clinical work, Prof. Dr. Er teaches and conducts research at the Universities of Münster and Cologne.</p>"
+          },
+          {
+            "title": "Privacy",
+            "body": "<p>When you make contact – especially via WhatsApp – your name, contact details, message and medical documents you send may be processed to the extent necessary to handle your enquiry.</p><p>Your data will be handled confidentially and will not be passed on to unrelated third parties without your explicit consent, unless required by law.</p>"
+          },
+          {
+            "title": "Legal notice / contact",
+            "body": "<p><strong>Responsible for content:</strong></p><p>Prof. Dr. med. Fikret Er<br>Klinikum Gütersloh gGmbH<br>Reckenberger Straße 19<br>33332 Gütersloh, Germany<br>WhatsApp: +49 176 70012226</p><p>Professional title: Chief Physician, Specialist in Internal Medicine and Cardiology<br>Additional qualifications: Intensive Care, Emergency Medicine, Special Rhythmology<br>Honorary Professor, University of Münster</p>"
+          },
+          {
+            "title": "Legal disclaimer",
+            "body": "<p>This page offers medical advice and second opinions only. It does not replace emergency care, nor an in-person medical examination or treatment.</p><p>A treatment or consulting relationship arises only after individual review, explicit confirmation and within the agreed framework.</p>"
+          }
+        ]
+      },
+      "tr": {
+        "dir": "ltr",
+        "eyebrow": "Kardiyoloji · İç Hastalıkları · Ritim Bozuklukları",
+        "heroTitle": "Bağımsız kardiyoloji ikinci görüşü",
+        "heroLead": "Deneyimli bir başhekim ve üniversite profesörü tarafından karmaşık kardiyolojik ve dahiliye sorularınıza uzman, yapılandırılmış ve gizli değerlendirme.",
+        "profileCaption": "Prof. Dr. med. Fikret Er – Klinikum Gütersloh Kardiyoloji Bölümü Başhekimi · İç Hastalıkları, Kardiyoloji, Yoğun Bakım, Acil Tıp ve Özel Ritimoloji Uzmanı · Münster Üniversitesi Profesörü",
+        "learnMore": "Daha fazla bilgi",
+        "whats": "WhatsApp ile ilk başvuru",
+        "introTitle": "Üniversite düzeyinde kardiyoloji ikinci görüşü",
+        "introText": "En yüksek mesleki düzeyde yapılandırılmış ve bağımsız bir kardiyolojik veya dahiliye ikinci görüşü alacaksınız – gizli, kişisel ve anlaşılır.",
+        "notice": "<strong>Önemli uyarı:</strong> Bu sayfa yalnızca tıbbi danışmanlık ve ikinci görüş sunmaktadır. Acil servis bakımının, yerinde tıbbi muayene veya tedavinin yerini tutmaz. Acil semptomlarda lütfen derhal 112'yi arayın.",
+        "footer": "Prof. Dr. Fikret Er – Kardiyoloji İkinci Görüşü",
+        "waFloat": "WhatsApp",
+        "wa_diag": "Merhaba, mevcut bir tanı hakkında kardiyolojik / dahiliye ikinci görüşü almak istiyorum. Belgelerimi kısaca gönderebilirim.",
+        "sections": [
+          {
+            "title": "Kardiyoloji ikinci görüşü ne zaman faydalıdır?",
+            "body": "<p>İkinci görüş özellikle şu durumlarda faydalı olabilir:</p><ul><li>Belirsiz kalp tanısı veya çelişkili bulgular durumunda</li><li>Planlanmış kalp ameliyatı veya kateter müdahalesi öncesinde</li><li>Kardiyak aritmilerde ablasyon, pacemaker veya defibrilatör kararı konusunda</li><li>Kalp yetmezliğinde optimal tedavi konusunda belirsizlik durumunda</li><li>Nadir veya karmaşık kalp hastalıklarında</li><li>Farklı doktorların farklı öneriler verdiği durumlarda</li></ul>"
+          },
+          {
+            "title": "Avantajlar",
+            "body": "<ul><li>Deneyimli bir başhekim ve üniversite profesörü tarafından bağımsız uzman değerlendirmesi</li><li>Tıbbi belgelerinizin yapılandırılmış analizi</li><li>Karmaşık kardiyolojik bulguların anlaşılır açıklaması</li><li>Tedavi seçenekleri ve alternatiflerinin değerlendirilmesi</li><li>Kişisel geri bildirim – gizli ve hızlı</li></ul>"
+          },
+          {
+            "title": "İkinci görüş neleri kapsar?",
+            "body": "<p>Sorunuza bağlı olarak ikinci görüş tipik olarak şunları içerir:</p><ul><li>Tıbbi belgelerinizin gözden geçirilmesi (raporlar, EKG, görüntüleme, laboratuvar)</li><li>Mevcut tanının kardiyolojik açıdan değerlendirilmesi</li><li>Önerilen tedavi veya müdahalelerin değerlendirilmesi</li><li>Alternatifler veya ileri tanı hakkında yorumlar</li><li>Sonraki adımlar için net öneri</li></ul>"
+          },
+          {
+            "title": "Süreç",
+            "body": "<ul><li>1. WhatsApp veya e-posta ile ilk başvuru</li><li>2. Belgelerinizin dijital olarak iletilmesi</li><li>3. Prof. Dr. Er tarafından dikkatli uzman analizi</li><li>4. Yapılandırılmış öneriyle kişisel geri bildirim (yazılı ve/veya telefon)</li></ul>"
+          },
+          {
+            "title": "Uzmanlık alanları",
+            "body": "<ul><li>Kardiyoloji (tüm spektrum)</li><li>Özel Ritimoloji &amp; Elektrofizyoloji</li><li>Kalp yetmezliği (HFU sertifikalı klinik)</li><li>İntervensiyon kardiyolojisi</li><li>Dahiliye yoğun bakım</li><li>İç hastalıkları</li><li>Acil tıp</li></ul>"
+          },
+          {
+            "title": "Hakkımda",
+            "body": "<p>Prof. Dr. med. Fikret Er, Klinikum Gütersloh'da İç Hastalıkları I Kliniği'nin (Kardiyoloji, Ritimoloji ve Yoğun Bakım) başhekimi ve Münster Üniversitesi'nde profesördür. Mainz, Zürih ve Galway'de tıp eğitimi almış; Köln Üniversitesi Hastanesi'nde uzmanlığını tamamlamıştır.</p><p>Özel odak noktası kardiyak aritmi tedavisi ve elektrofizyolojidir. 2013'ten bu yana Gütersloh Klinikum'un kardiyoloji bölümünü NRW'nin önde gelen merkezlerinden biri haline getirmiştir. Klinik, Alman Kardiyoloji Derneği (DGK) tarafından eğitim merkezi olarak sertifikalandırılmıştır.</p>"
+          },
+          {
+            "title": "Veri koruma",
+            "body": "<p>Başvuru sırasında – özellikle WhatsApp üzerinden – adınız, iletişim bilgileriniz, mesajınız ve ilettiğiniz tıbbi belgeler, başvurunuzu işlemek için gerekli olduğu ölçüde işlenebilir.</p><p>Verileriniz gizlilik içinde ele alınır ve açık onayınız olmadan alakasız üçüncü şahıslara iletilmez.</p>"
+          },
+          {
+            "title": "Künye ve iletişim",
+            "body": "<p><strong>İçerikten sorumlu:</strong></p><p>Prof. Dr. med. Fikret Er<br>Klinikum Gütersloh gGmbH<br>Reckenberger Straße 19<br>33332 Gütersloh, Almanya<br>WhatsApp: +49 176 70012226</p><p>Meslek unvanı: Başhekim, İç Hastalıkları ve Kardiyoloji Uzmanı<br>Ek uzmanlıklar: Yoğun Bakım, Acil Tıp, Özel Ritimoloji<br>Münster Üniversitesi Profesörü</p>"
+          },
+          {
+            "title": "Yasal uyarı",
+            "body": "<p>Bu sayfa yalnızca tıbbi danışmanlık ve ikinci görüş sunmaktadır. Acil servis bakımının, yerinde tıbbi muayene veya tedavinin yerini tutmaz.</p><p>Tedavi veya danışmanlık ilişkisi ancak bireysel değerlendirme, açık onay ve kararlaştırılan çerçevede oluşur.</p>"
+          }
+        ]
+      },
+      "ar": {
+        "dir": "rtl",
+        "eyebrow": "أمراض القلب · الطب الباطني · اضطرابات النظم",
+        "heroTitle": "رأي طبي ثانٍ مستقل في أمراض القلب",
+        "heroLead": "تقييم متخصص ومنهجي وسري للحالات القلبية والباطنية المعقدة من قبل طبيب رئيس وأستاذ جامعي ذي خبرة.",
+        "profileCaption": "أ.د. فكرت إر – رئيس قسم أمراض القلب، مستشفى غوترسلوه · أخصائي الطب الباطني، أمراض القلب، العناية المركزة، الطب الطارئ وعلم النظم · أستاذ بجامعة مونستر",
+        "learnMore": "اعرف المزيد",
+        "whats": "التواصل الأول عبر واتساب",
+        "introTitle": "رأي طبي ثانٍ في أمراض القلب على مستوى جامعي",
+        "introText": "تحصلون على رأي طبي ثانٍ منهجي ومستقل في أمراض القلب أو الطب الباطني بأعلى مستوى مهني – بسرية، شخصية ووضوح.",
+        "notice": "<strong>ملاحظة مهمة:</strong> تقدم هذه الصفحة استشارات طبية وآراء ثانية فقط. لا تغني عن الرعاية الطارئة ولا عن الفحص أو العلاج الطبي المباشر. في حال الأعراض الحادة، اتصل فوراً بالطوارئ (112).",
+        "footer": "أ.د. فكرت إر – رأي ثانٍ في أمراض القلب",
+        "waFloat": "واتساب",
+        "wa_diag": "مرحباً، أرغب في الحصول على رأي طبي ثانٍ في أمراض القلب / الطب الباطني حول تشخيص موجود. يمكنني إرسال ملفاتي الطبية.",
+        "sections": [
+          {
+            "title": "متى يكون الرأي الطبي الثاني في أمراض القلب مفيداً؟",
+            "body": "<p>يكون الرأي الثاني مفيداً بشكل خاص في حالات:</p><ul><li>تشخيص قلبي غير واضح أو نتائج متضاربة</li><li>قبل عملية قلب مخططة أو تدخل بالقسطرة</li><li>اضطرابات نظم القلب والحاجة لقرار الاستئصال أو ناظم القلب أو مزيل الرجفان</li><li>قصور القلب والتساؤل حول العلاج الأمثل</li><li>أمراض قلبية نادرة أو معقدة</li><li>تباين توصيات الأطباء المختلفين</li></ul>"
+          },
+          {
+            "title": "المزايا",
+            "body": "<ul><li>تقييم متخصص ومستقل من طبيب رئيس وأستاذ جامعي ذي خبرة</li><li>تحليل منهجي لملفاتك الطبية</li><li>شرح واضح للنتائج القلبية المعقدة</li><li>تقييم خيارات العلاج والبدائل</li><li>تغذية راجعة شخصية – سرية وسريعة</li></ul>"
+          },
+          {
+            "title": "محتوى الرأي الطبي الثاني",
+            "body": "<p>يتضمن الرأي الثاني عادةً بحسب حالتك:</p><ul><li>مراجعة وتقييم وثائقك الطبية (تقارير، رسم قلب، تصوير، مختبر)</li><li>تصنيف التشخيص الحالي قلبياً</li><li>تقييم العلاجات أو التدخلات الموصى بها</li><li>ملاحظات حول البدائل أو الفحوصات الإضافية</li><li>توصية واضحة للخطوات التالية</li></ul>"
+          },
+          {
+            "title": "آلية العمل",
+            "body": "<ul><li>1. تواصل أولي عبر واتساب أو البريد الإلكتروني</li><li>2. إرسال ملفاتك الطبية ذات الصلة رقمياً</li><li>3. تحليل دقيق ومتخصص من أ.د. إر</li><li>4. تغذية راجعة شخصية مع توصية منهجية (كتابياً و/أو هاتفياً)</li></ul>"
+          },
+          {
+            "title": "مجالات التخصص",
+            "body": "<ul><li>أمراض القلب (كامل الطيف)</li><li>الفيزيولوجيا الكهربائية وعلم النظم الخاص</li><li>قصور القلب (قسم معتمد HFU)</li><li>قسطرة القلب التداخلية</li><li>العناية المركزة الداخلية</li><li>الطب الباطني</li><li>طب الطوارئ</li></ul>"
+          },
+          {
+            "title": "نبذة عني",
+            "body": "<p>أ.د. فكرت إر رئيس قسم الطب الباطني الأول (أمراض القلب، علم النظم والعناية المركزة) في مستشفى غوترسلوه، وأستاذ في جامعة مونستر. تلقى تعليمه الطبي في ماينز وزيوريخ وغالواي، وأتم تخصصه في مستشفى كولونيا الجامعي حيث ترأس قسم الفيزيولوجيا الكهربائية.</p><p>تخصصه الرئيسي هو علاج اضطرابات نظم القلب والفيزيولوجيا الكهربائية. منذ 2013 طوّر قسم أمراض القلب في غوترسلوه ليصبح من أبرز المراكز في شمال الراين-وستفاليا. القسم معتمد من الجمعية الألمانية لأمراض القلب كمركز تدريب وحاصل على شهادة HFU لعلاج قصور القلب.</p>"
+          },
+          {
+            "title": "حماية البيانات",
+            "body": "<p>عند التواصل – خاصة عبر واتساب – قد تُعالج بياناتك الشخصية والوثائق الطبية بالقدر اللازم للرد على طلبك.</p><p>تُعامل بياناتك بسرية ولا تُشارك مع أطراف ثالثة غير معنية دون موافقتك الصريحة.</p>"
+          },
+          {
+            "title": "البيانات القانونية والتواصل",
+            "body": "<p><strong>المسؤول عن المحتوى:</strong></p><p>أ.د. فكرت إر<br>Klinikum Gütersloh gGmbH<br>Reckenberger Straße 19<br>33332 Gütersloh، ألمانيا<br>واتساب: +49 176 70012226</p><p>الصفة المهنية: طبيب رئيس، أخصائي الطب الباطني وأمراض القلب<br>مؤهلات إضافية: العناية المركزة، طب الطوارئ، علم النظم الخاص<br>أستاذ، جامعة مونستر</p>"
+          },
+          {
+            "title": "ملاحظة قانونية",
+            "body": "<p>تقدم هذه الصفحة استشارات طبية وآراء ثانية فقط. لا تغني عن الرعاية الطارئة ولا عن الفحص أو العلاج الطبي المباشر.</p><p>لا تنشأ علاقة علاجية أو استشارية إلا بعد المراجعة الفردية والتأكيد الصريح.</p>"
+          }
+        ]
+      },
+      "ru": {
+        "dir": "ltr",
+        "eyebrow": "Кардиология · Внутренняя медицина · Нарушения ритма",
+        "heroTitle": "Независимое второе мнение кардиолога",
+        "heroLead": "Экспертная, структурированная и конфиденциальная оценка сложных кардиологических и терапевтических вопросов опытным главным врачом и университетским профессором.",
+        "profileCaption": "Проф. д-р мед. Фикрет Эр – главный врач кардиологического отделения, Klinikum Gütersloh · Специалист по внутренним болезням, кардиологии, интенсивной терапии, неотложной медицине и аритмологии · Профессор Мюнстерского университета",
+        "learnMore": "Узнать больше",
+        "whats": "Первичный запрос через WhatsApp",
+        "introTitle": "Второе мнение кардиолога университетского уровня",
+        "introText": "Вы получаете структурированное и независимое второе мнение кардиолога или терапевта на высочайшем профессиональном уровне – конфиденциально, лично и понятно.",
+        "notice": "<strong>Важно:</strong> Эта страница предлагает только медицинские консультации и второе мнение. Она не заменяет скорую помощь, очный осмотр или лечение. При острых симптомах немедленно звоните по номеру 112.",
+        "footer": "Проф. д-р Фикрет Эр – Второе мнение кардиолога",
+        "waFloat": "WhatsApp",
+        "wa_diag": "Здравствуйте, я хотел(а) бы получить второе мнение кардиолога / терапевта по существующему диагнозу. Могу выслать свои медицинские документы.",
+        "sections": [
+          {
+            "title": "Когда полезно второе мнение кардиолога?",
+            "body": "<p>Второе мнение может быть особенно полезно:</p><ul><li>при неясном диагнозе сердца или противоречивых данных</li><li>перед планируемой операцией на сердце или катетерным вмешательством</li><li>при нарушениях сердечного ритма и вопросах об абляции, кардиостимуляторе или дефибрилляторе</li><li>при сердечной недостаточности и неопределённости в отношении оптимального лечения</li><li>при редких или сложных заболеваниях сердца</li><li>когда разные врачи дали разные рекомендации</li></ul>"
+          },
+          {
+            "title": "Преимущества",
+            "body": "<ul><li>Независимая экспертная оценка опытного главного врача и профессора</li><li>Структурированный анализ ваших медицинских документов</li><li>Понятное объяснение сложных кардиологических данных</li><li>Оценка вариантов лечения и альтернатив</li><li>Личная обратная связь – конфиденциально и оперативно</li></ul>"
+          },
+          {
+            "title": "Что включает второе мнение",
+            "body": "<p>В зависимости от вашего вопроса второе мнение обычно включает:</p><ul><li>Изучение и оценку ваших медицинских документов (заключения, ЭКГ, снимки, анализы)</li><li>Кардиологическую оценку имеющегося диагноза</li><li>Оценку рекомендованных методов лечения или вмешательств</li><li>Комментарии об альтернативах или дополнительной диагностике</li><li>Чёткая рекомендация по дальнейшим шагам</li></ul>"
+          },
+          {
+            "title": "Процесс",
+            "body": "<ul><li>1. Первичный контакт через WhatsApp или электронную почту</li><li>2. Передача ваших документов (в электронном виде)</li><li>3. Тщательный экспертный анализ проф. д-ра Эра</li><li>4. Личная обратная связь со структурированной рекомендацией (письменно и/или по телефону)</li></ul>"
+          },
+          {
+            "title": "Область специализации",
+            "body": "<ul><li>Кардиология (полный спектр)</li><li>Специальная аритмология и электрофизиология</li><li>Сердечная недостаточность (сертифицированное отделение HFU)</li><li>Интервенционная кардиология</li><li>Внутренняя интенсивная терапия</li><li>Внутренняя медицина</li><li>Неотложная медицина</li></ul>"
+          },
+          {
+            "title": "Обо мне",
+            "body": "<p>Проф. д-р мед. Фикрет Эр – главный врач отделения внутренних болезней I (кардиология, аритмология и интенсивная терапия) в Klinikum Gütersloh и профессор Мюнстерского университета. Изучал медицину в Майнце, Цюрихе и Голуэе, специализацию завершил в Кёльнском университетском клиникуме, где возглавлял отделение электрофизиологии.</p><p>Особая специализация – лечение нарушений сердечного ритма и электрофизиология. С 2013 года развивает кардиологическое отделение клиники до уровня одного из ведущих в Северном Рейне-Вестфалии. Отделение сертифицировано Немецким кардиологическим обществом (DGK) и имеет сертификат HFU по лечению сердечной недостаточности.</p>"
+          },
+          {
+            "title": "Защита данных",
+            "body": "<p>При обращении – особенно через WhatsApp – ваши имя, контактные данные, сообщение и медицинские документы могут обрабатываться в объёме, необходимом для ответа на ваш запрос.</p><p>Ваши данные обрабатываются конфиденциально и не передаются третьим лицам без вашего явного согласия.</p>"
+          },
+          {
+            "title": "Юридическая информация и контакт",
+            "body": "<p><strong>Ответственный за содержание:</strong></p><p>Проф. д-р мед. Фикрет Эр<br>Klinikum Gütersloh gGmbH<br>Reckenberger Straße 19<br>33332 Gütersloh, Германия<br>WhatsApp: +49 176 70012226</p><p>Профессиональный статус: главный врач, специалист по внутренним болезням и кардиологии<br>Дополнительные квалификации: интенсивная терапия, неотложная медицина, специальная аритмология<br>Профессор Мюнстерского университета</p>"
+          },
+          {
+            "title": "Правовая оговорка",
+            "body": "<p>Эта страница предлагает только медицинские консультации и второе мнение. Она не заменяет экстренную помощь, очный осмотр или лечение.</p><p>Консультационные или лечебные отношения возникают только после индивидуального рассмотрения, явного подтверждения и в согласованных рамках.</p>"
+          }
+        ]
+      }
+    };
+
+    const els = {
+      eyebrow: document.getElementById('eyebrow'),
+      heroTitle: document.getElementById('heroTitle'),
+      heroLead: document.getElementById('heroLead'),
+      profileCaption: document.getElementById('profileCaption'),
+      learnMoreBtn: document.getElementById('learnMoreBtn'),
+      whatsBtn: document.getElementById('whatsBtn'),
+      introTitle: document.getElementById('introTitle'),
+      introText: document.getElementById('introText'),
+      accordion: document.getElementById('accordion'),
+      notice: document.getElementById('notice'),
+      footerText: document.getElementById('footerText'),
+      waFloat: document.getElementById('waFloat')
+    };
+
+    function render(lang) {
+      const data = content[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = data.dir;
+      els.eyebrow.textContent = data.eyebrow;
+      els.heroTitle.textContent = data.heroTitle;
+      els.heroLead.textContent = data.heroLead;
+      els.profileCaption.textContent = data.profileCaption;
+      els.learnMoreBtn.textContent = data.learnMore;
+      els.whatsBtn.textContent = data.whats;
+      els.introTitle.textContent = data.introTitle;
+      els.introText.textContent = data.introText;
+      els.notice.innerHTML = data.notice;
+      els.footerText.textContent = data.footer;
+      els.waFloat.textContent = data.waFloat;
+
+      const waLink = "https://wa.me/4917670012226?text=" + encodeURIComponent(data.wa_diag);
+      els.whatsBtn.href = waLink;
+      els.waFloat.href = waLink;
+
+      els.accordion.innerHTML = data.sections.map(function(section, index) {
+        return '<div class="accordion-item ' + (index === 0 ? 'open' : '') + '">' +
+          '<button class="accordion-header" type="button" aria-expanded="' + (index === 0 ? 'true' : 'false') + '">' +
+          '<span>' + section.title + '</span><span class="accordion-icon">+</span></button>' +
+          '<div class="accordion-content">' + section.body + '</div></div>';
+      }).join('');
+
+      document.querySelectorAll('.accordion-header').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const item = btn.parentElement;
+          item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false');
+        });
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(function(b) {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() { render(btn.dataset.lang); });
+    });
+
+    render('de');
+  </script>
+
+</body>
+</html>
